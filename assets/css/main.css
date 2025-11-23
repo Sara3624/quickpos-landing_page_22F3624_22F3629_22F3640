@@ -1,0 +1,129 @@
+:root{ 
+  --max-width: 1200px;
+  --brand: #0f6fff;
+  --muted: #6b7280;
+}
+
+/* container */
+.container{
+  max-width: var(--max-width);
+  margin:0 auto;
+  padding:0 1rem;
+  display:flex;
+  align-items:center;        
+  justify-content:space-between;
+}
+
+/* header */
+.site-header{
+  position:sticky;
+  top:0;
+  background: rgba(255,255,255,0.96);
+  z-index:999;
+  border-bottom:1px solid #e6e6e6;
+}
+.header-inner{ 
+  display:flex; 
+  align-items:center;       
+  padding:0.6rem 0; 
+}
+
+.logo img{ 
+  display:block; 
+  height:40px;              
+}
+
+/* nav */
+.primary-nav{ 
+  display:flex; 
+  align-items:center; 
+  gap:1rem; 
+}
+
+.nav-list{ 
+  list-style:none; 
+  display:flex; 
+  gap:1rem; 
+  margin:0; 
+  padding:0; 
+}
+
+.nav-list a{ 
+  text-decoration:none; 
+  color:#111827; 
+  padding:0.6rem 0.8rem;     
+  display:inline-block;      
+  line-height:1;            
+  border-radius:6px; 
+  transition: background 0.12s ease, transform 0.08s ease;  
+}
+
+.nav-list a:hover, 
+.nav-list a:focus{ 
+  background: rgba(15,111,255,0.08);
+  outline:none;
+  transform: translateY(-1px);  
+}
+
+.nav-list a.active{
+  background: rgba(15,111,255,0.14);
+  font-weight:700;
+}
+
+.btn{ 
+  padding:0.5rem 0.9rem; 
+  border-radius:10px; 
+  font-weight:600; 
+  text-decoration:none; 
+  display:inline-block;      
+}
+.btn-primary{ 
+  background:var(--brand); 
+  color:white; 
+}
+
+.nav-toggle{ 
+  display:none; 
+  background:none; 
+  border:none; 
+}
+
+.burger{ 
+  width:22px; 
+  height:2px; 
+  background:#111827; 
+  display:block; 
+  position:relative; 
+}
+.burger::before, .burger::after{
+  content:""; 
+  position:absolute; 
+  left:0; 
+  width:22px; 
+  height:2px; 
+  background:#111827; 
+}
+.burger::before{ top:-6px }
+.burger::after{ top:6px }
+
+
+@media (max-width:900px){
+  .nav-list{ 
+    display:none; 
+    flex-direction:column; 
+  }
+  .nav-toggle{ display:block; }
+
+  .primary-nav.active .nav-list{ 
+    display:flex; 
+    position:absolute; 
+    right:1rem; 
+    top:64px; 
+    background:white; 
+    padding:0.5rem; 
+    box-shadow:0 6px 18px rgba(0,0,0,0.08); 
+    border-radius:8px; 
+  }
+
+  .nav-cta{ display:none; }
+}
